@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Anklet System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="anklet-app" class="hidden">
+        <div class="dashboard-container">
+            <!-- Left Side: Control Panel -->
+            <div class="panel left-panel">
+                <div class="panel-header">
+                    <div class="badge-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="header-text">
+                        <h2>Police Anklet System</h2>
+                        <p>Managing Anklet Terminal</p>
+                    </div>
+                    <div class="close-badge"><span class="esc-btn">esc</span> To Close</div>
+                </div>
+
+                <!-- Overview Page -->
+                <div id="page-overview" class="page-content">
+                    <div class="stats-bar">
+                        <div class="stat-card">
+                            <span class="stat-label"><i class="fa-solid fa-circle online-dot"></i> Online</span>
+                            <span id="stat-online-count" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label"><i class="fa-solid fa-circle offline-dot"></i> Offline</span>
+                            <span id="stat-offline-count" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-card notification-card">
+                            <span class="stat-label"><i class="fa-solid fa-circle warning-dot"></i> Notification</span>
+                            <span id="system-notification-text" class="stat-subtext">System Operational<br><small>All links stable</small></span>
+                        </div>
+                    </div>
+
+                    <div class="suspects-section">
+                        <div class="suspect-header-bar">
+                            <span class="section-title"><i class="fa-solid fa-users"></i> Suspect list</span>
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="suspect-search" placeholder="Search Name" onkeyup="filterSuspects()">
+                            </div>
+                        </div>
+                        <div class="suspect-list-header">
+                            <span>Name</span>
+                            <span>Status</span>
+                            <span>Area</span>
+                            <span>Actions</span>
+                        </div>
+                        <div id="suspects-container" class="suspects-container"></div>
+                    </div>
+                </div>
+
+                <!-- Details Page -->
+                <div id="page-details" class="page-content hidden">
+                    <div class="action-buttons">
+                        <button id="broadcast-btn" class="act-btn broadcast" onclick="triggerAction('broadcast')"><i class="fa-solid fa-tower-broadcast"></i> Broadcast</button>
+                        <button class="act-btn shock" onclick="triggerAction('shock')"><i class="fa-solid fa-bolt"></i> Shock</button>
+                        <button class="act-btn gps" onclick="triggerAction('gps')"><i class="fa-solid fa-location-crosshairs"></i> GPS</button>
+                        <button class="act-btn unlock" onclick="triggerAction('unlock')"><i class="fa-solid fa-lock-open"></i> Unlock</button>
+                    </div>
+
+                    <div class="suspect-info-card">
+                        <div class="info-title"><i class="fa-regular fa-circle-question"></i> Suspect Info</div>
+                        <div class="info-body-layout">
+                            <div class="anklet-3d-img">
+                                <i class="fa-solid fa-link"></i>
+                            </div>
+                            <div class="info-grid">
+                                <div><label>First Name:</label><span id="detail-fname">Thomas</span></div>
+                                <div><label>Last Name:</label><span id="detail-lname">Scorleon</span></div>
+                                <div><label>Attach Date:</label><span id="detail-date">2025-08-29</span></div>
+                                <div><label>Hash Code:</label><span id="detail-cid">496397</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="description-card">
+                        <div class="info-title"><i class="fa-solid fa-align-left"></i> Description</div>
+                        <textarea id="detail-desc" placeholder="Enter suspect notes or case details..."></textarea>
+                        
+                        <div class="form-row-grid">
+                            <div class="form-group">
+                                <label>Incident ID:</label>
+                                <input type="text" id="detail-incident" class="form-input" placeholder="153-957268">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date:</label>
+                                <input type="date" id="detail-enddate" class="form-input">
+                            </div>
+                        </div>
+
+                        <button class="save-settings-btn" onclick="saveSuspectSettings()">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Settings
+                        </button>
+                    </div>
+
+                    <button class="back-btn" onclick="showOverview()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                </div>
+            </div>
+
+            <!-- Right Side: Live Map & Geofence Display -->
+            <div class="panel right-panel">
+                <div class="map-header"><i class="fa-solid fa-ban"></i> Live Tracking Map</div>
+                <div id="map-viewport" class="map-viewport">
+                    <div class="map-background-img"></div>
+                    
+                    <!-- SVG Overlay لرسم الحدود الحمراء والخضراء بدقة عالية -->
+                    <svg id="geofence-svg-layer" class="geofence-svg"></svg>
+                    
+                    <!-- شبكة المربعات التفاعلية لتحديد المناطق (Geofencing Grid) -->
+                    <div id="map-grid-layer" class="map-grid-layer"></div>
+                    
+                    <!-- علامات تتبع الأشخاص المباشرة -->
+                    <div id="map-markers-layer"></div>
+
+                    <div class="map-controls">
+                        <button class="map-ctrl-btn"><i class="fa-solid fa-layer-group"></i></button>
+                        <button class="map-ctrl-btn active"><i class="fa-solid fa-map"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
