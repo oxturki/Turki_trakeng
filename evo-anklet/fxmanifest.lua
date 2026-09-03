@@ -1,8 +1,8 @@
 fx_version 'cerulean'
 game 'gta5'
 
-author 'Evo Development'
-description 'Evo Style Advanced Anklet Tracking System v3.0'
+author 'Turki Development'
+description 'Turki Style Advanced Anklet Tracking System v3.0'
 version '3.0.2'
 
 client_scripts {
